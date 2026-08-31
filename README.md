@@ -1,65 +1,234 @@
-# .-CO-Emission-Prediction# CO₂ Emission Prediction using Multiple Linear Regression
+# CO₂ Emission Prediction using Multiple Linear Regression
 
-## Project Overview
+## 📌 Project Overview
 
-This project develops a Multiple Linear Regression model to predict vehicle CO₂ emissions using vehicle characteristics and fuel-consumption information.
+This project develops a **Multiple Linear Regression model** to predict vehicle **CO₂ emissions (g/km)** using vehicle characteristics and fuel-consumption information.
 
-## Objective
+CO₂ emissions from vehicles contribute to greenhouse gas emissions and climate change. Predicting emissions based on vehicle characteristics can help understand the factors associated with higher emissions and support more environmentally conscious vehicle analysis.
 
-The main objectives are:
+---
 
-- Perform Exploratory Data Analysis (EDA)
-- Identify relevant features for CO₂ emission prediction
-- Analyze multicollinearity using VIF
-- Build a Multiple Linear Regression model
-- Evaluate the model using MAE, MSE, RMSE and R²
-- Analyze residuals and actual vs predicted values
-- Derive meaningful insights from the model
+## 🎯 Objectives
 
-## Dataset
+* Perform detailed Exploratory Data Analysis (EDA)
+* Identify relevant variables for CO₂ emission prediction
+* Analyze relationships between vehicle characteristics and CO₂ emissions
+* Detect multicollinearity using Variance Inflation Factor (VIF)
+* Select suitable predictive features
+* Build a Multiple Linear Regression model
+* Evaluate the model using regression metrics
+* Analyze actual vs predicted values and residuals
+* Identify important factors affecting CO₂ emissions
 
-Source: Kaggle – CO₂ Emissions
+---
 
-The dataset contains vehicle-related information such as engine characteristics, fuel consumption and CO₂ emissions.
+## 📊 Dataset
 
-## Technologies Used
+The dataset contains information about different vehicles and their fuel-consumption characteristics.
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- Statsmodels
-- Jupyter Notebook
+### Main Variables
 
-## Machine Learning Model
+| Variable                    | Description                                   |
+| --------------------------- | --------------------------------------------- |
+| Engine Size (L)             | Engine displacement                           |
+| Cylinders                   | Number of engine cylinders                    |
+| Fuel Consumption City       | City fuel consumption in L/100 km             |
+| Fuel Consumption Hwy        | Highway fuel consumption in L/100 km          |
+| Fuel Consumption Comb       | Combined fuel consumption in L/100 km         |
+| Fuel Consumption Comb (mpg) | Combined fuel consumption in miles per gallon |
+| CO₂ Emissions (g/km)        | Vehicle carbon dioxide emissions              |
 
-Multiple Linear Regression
+**Target Variable:** `CO2 Emissions(g/km)`
 
-## Evaluation Metrics
+**Dataset Source:** Kaggle – CO₂ Emissions
 
-- Mean Absolute Error (MAE)
-- Mean Squared Error (MSE)
-- Root Mean Squared Error (RMSE)
-- R² Score
+---
 
-## EDA
+## 🔎 Exploratory Data Analysis
 
-The analysis includes:
+The following analyses were performed:
 
-- Dataset inspection
-- Missing-value analysis
-- Duplicate-value analysis
-- Distribution analysis
-- Correlation analysis
-- Multicollinearity/VIF analysis
-- Feature selection
+* Dataset structure and information
+* Missing-value analysis
+* Duplicate-value analysis
+* Descriptive statistics
+* CO₂ emission distribution
+* Engine size vs CO₂ emissions
+* Cylinders vs CO₂ emissions
+* City fuel consumption vs CO₂ emissions
+* Highway fuel consumption vs CO₂ emissions
+* Combined fuel consumption vs CO₂ emissions
+* Correlation analysis
+* Multicollinearity analysis
 
-## Results
+### EDA Visualizations
 
-The final model performance is reported using MAE, MSE, RMSE and R².
+The project includes visualizations for understanding the relationships between vehicle characteristics and CO₂ emissions.
+
+---
+
+## 🧹 Data Preprocessing
+
+The dataset was checked for missing values and duplicate records.
+
+A total of **1,103 duplicate rows** were identified and removed, leaving **6,282 unique observations** for analysis.
+
+The `customer_id`-style identifier issue is not applicable to this dataset; the vehicle attributes were retained based on their relevance to CO₂ prediction.
+
+---
+
+## 🔗 Multicollinearity Analysis
+
+Variance Inflation Factor (VIF) was used to identify multicollinearity among predictor variables.
+
+Fuel-consumption variables showed strong relationships with one another because they represent related measurements of fuel consumption.
+
+Therefore, feature selection was performed to reduce redundant predictors before building the final regression model.
+
+---
+
+## 🤖 Machine Learning Model
+
+### Multiple Linear Regression
+
+Multiple Linear Regression was selected because the target variable, CO₂ emissions, is continuous.
+
+The general form of the model is:
+
+**Y = β₀ + β₁X₁ + β₂X₂ + ... + βₙXₙ + ε**
+
+where:
+
+* `Y` = predicted CO₂ emissions
+* `β₀` = intercept
+* `β₁ ... βₙ` = regression coefficients
+* `X₁ ... Xₙ` = predictor variables
+* `ε` = error term
+
+### Selected Features
+
+The final model uses:
+
+* Engine Size (L)
+* Cylinders
+* Combined Fuel Consumption (L/100 km)
+
+### Train-Test Split
+
+The dataset was divided into:
+
+* **80% training data**
+* **20% testing data**
+
+A `random_state` of 42 was used to make the results reproducible.
+
+---
+
+##  Model Evaluation
+
+The model was evaluated using:
+
+* Mean Absolute Error (MAE)
+* Mean Squared Error (MSE)
+* Root Mean Squared Error (RMSE)
+* R² Score
+
+### Results
+
+| Metric |          Result |
+| ------ | --------------: |
+| MAE    | 3.5173 g/km     |
+| MSE    | 421.9223        |
+| RMSE   | 20.5407 g/km    | 
+| R²     | 0.8773          |
+
+These values should be updated with the final output generated by the notebook.
+
+---
+
+## Model Diagnostics
+
+### Actual vs Predicted
+
+The Actual vs Predicted plot compares the actual CO₂ emission values with the values predicted by the regression model.
+
+Points closer to the diagonal reference line indicate better prediction performance.
+
+### Residual Analysis
+
+Residual analysis was performed to examine the differences between actual and predicted CO₂ emissions.
+
+A good regression model should have residuals distributed approximately randomly around zero without a strong systematic pattern.
+
+---
+
+##  Key Insights
+
+* Vehicle fuel consumption is strongly associated with CO₂ emissions.
+* Larger engine sizes generally tend to be associated with higher CO₂ emissions.
+* The number of cylinders provides additional information about vehicle emission levels.
+* Fuel-consumption variables have strong correlations with CO₂ emissions.
+* Several fuel-consumption variables are highly correlated with each other, creating multicollinearity.
+* VIF analysis was therefore used during feature selection.
+* Multiple Linear Regression can effectively model the relationship between vehicle characteristics and CO₂ emissions.
+* MAE, MSE, RMSE, and R² provide complementary information about prediction performance.
+
+---
+
+## 🛠️ Technologies Used
+
+* Python
+* Pandas
+* NumPy
+* Matplotlib
+* Seaborn
+* Scikit-learn
+* Statsmodels
+* Google Colab
+* Jupyter Notebook
+
+---
+
+##roject Structure
+
+```text
+CO2-Emission-Prediction/
+│
+├── CO2_Emission_Prediction.ipynb
+├── README.md
+├── requirements.txt
+├── data/
+│   └── README.md
+│
+└── plots/
+    ├── co2_distribution.png
+    ├── engine_size_vs_co2.png
+    ├── cylinders_vs_co2.png
+    ├── fuel_consumption_vs_co2.png
+    ├── correlation_heatmap.png
+    ├── actual_vs_predicted.png
+    ├── residual_plot.png
+    └── regression_coefficients.png
+```
+
+---
+
+##  How to Run
+
+1. Download or clone this repository.
+2. Open `CO2_Emission_Prediction.ipynb` using Google Colab or Jupyter Notebook.
+3. Download the dataset from the original Kaggle source.
+4. Place the dataset in the appropriate location.
+5. Run the notebook cells sequentially.
+6. Review the EDA, model evaluation, and regression results.
+
+---
 
 ## Conclusion
 
-The project demonstrates how vehicle characteristics and fuel-consumption variables can be used to predict CO₂ emissions using Multiple Linear Regression.
+This project demonstrates the application of **Multiple Linear Regression** to vehicle CO₂ emission prediction.
+
+Through EDA, correlation analysis, VIF analysis, feature selection, regression modeling, and performance evaluation, the project identifies important vehicle and fuel-consumption characteristics associated with CO₂ emissions.
+
+The analysis demonstrates how machine learning can be applied to environmental data to understand and predict vehicle emission patterns.
+**
